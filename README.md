@@ -1,10 +1,3 @@
-while worcking:
-https://www.youtube.com/shorts/YP1jf1zOvU4
-
-<img width="512" height="512" alt="Copilot_20251218_214054-9" src="https://github.com/user-attachments/assets/174e8d44-5708-4aae-80b6-1613f6bb0f4c" />
-
-
-
 # Mustek-1200-UB-Plus-on-win10-11
 Use the Mustek 1200 UB Plus scanner 
 on Windows 10/11 via WSL and Linux SANE. 
@@ -196,7 +189,7 @@ Save and exit:
 CTRL+O → Enter → CTRL+X
 
 ------------------------------------------------------------
-STEP 11 – TEST THE SCANNER
+STEP 11 – TEST THE SCANNER (SUDO)
 ------------------------------------------------------------
 
 In Ubuntu:
@@ -205,6 +198,20 @@ In Ubuntu:
 
 Expected result:
 Mustek 1200 UB Plus is detected.
+
+------------------------------------------------------------
+STEP 11.1 – ENSURE OVERRIDE
+------------------------------------------------------------
+
+```/etc/sane.d/gt68xx.conf
+usb 0x05d8 0x4002
+
+# Trust Compact Scan USB 19200:
+override "mustek-scanexpress-1200-ub-plus"
+vendor "Trust"
+model "Compact Scan USB 19200"
+firmware /usr/share/sane/gt68xx/sbfw.usb
+```
 
 ------------------------------------------------------------
 STEP 12 – TEST A SCAN
